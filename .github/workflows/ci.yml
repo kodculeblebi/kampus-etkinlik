@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: PHP kur
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: PHP söz dizimi kontrolü
+        run: |
+          set -e
+          for f in src/*.php; do php -l "$f"; done
+
+      - name: JavaScript söz dizimi kontrolü
+        run: node --check src/app.js
+
+      - name: Zorunlu dosyalar var mı?
+        run: |
+          test -f README.md
+          test -f docs/risk-register.md
