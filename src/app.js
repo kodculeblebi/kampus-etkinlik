@@ -1,4 +1,3 @@
-
 const events = [
     {
         id: 1,
@@ -22,7 +21,7 @@ const events = [
         date: "27 Aralık 2026",
         location: "Bilgisayar Laboratuvarı",
         category: "Eğitim",
-        quota: 40
+        quota: 1
     }
 ];
 
@@ -51,10 +50,19 @@ function renderEvents() {
         quota.textContent = "Kontenjan: " + event.quota;
 
         const button = document.createElement("button");
-        button.textContent = "Kayıt Ol";
+
+        // BUG-01 / US-11: kontenjan dolunca kayıt engellenir
+        if (event.quota <= 0) {
+            button.textContent = "Kontenjan Dolu";
+            button.disabled = true;
+        } else {
+            button.textContent = "Kayıt Ol";
+        }
 
         button.addEventListener("click", () => {
+            event.quota -= 1;
             alert(event.title + " etkinliği için demo kayıt işlemi.");
+            renderEvents();
         });
 
         card.append(title, date, location, category, quota, button);
