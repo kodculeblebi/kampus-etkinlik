@@ -1,0 +1,55 @@
+name: İyileştirme veya görev talebi
+description: Yeni özellik, dokümantasyon veya teknik iyileştirme önerin.
+title: "[TASK] "
+labels: ["enhancement", "status: needs-triage"]
+body:
+  - type: input
+    id: jira
+    attributes:
+      label: İlgili Jira kaydı
+      placeholder: KET-XXX
+    validations:
+      required: false
+  - type: dropdown
+    id: type
+    attributes:
+      label: Talep türü
+      options:
+        - Yeni özellik
+        - Dokümantasyon
+        - Teknik iyileştirme
+        - Test / kalite
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: İhtiyaç veya problem
+      description: Hangi kullanıcı ihtiyacı veya teknik sorun ele alınıyor?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Önerilen çözüm
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Kabul kriterleri
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Öncelik önerisi
+      options:
+        - Düşük
+        - Orta
+        - Yüksek
+    validations:
+      required: true

@@ -1,0 +1,64 @@
+name: Bug bildirimi
+description: Uygulamada tekrar üretilebilen bir hata bildirin.
+title: "[BUG] "
+labels: ["bug", "status: needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lütfen hatayı yeniden üretmeye yardımcı olacak bilgileri paylaşın. Parola, token veya kişisel veri eklemeyin.
+  - type: input
+    id: jira
+    attributes:
+      label: İlgili Jira kaydı
+      description: Varsa KET-123 biçiminde yazın.
+      placeholder: KET-XXX
+    validations:
+      required: false
+  - type: textarea
+    id: summary
+    attributes:
+      label: Hata özeti
+      description: Beklenen davranıştan farklı olan durumu açıklayın.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Tekrar üretme adımları
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Beklenen davranış
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Gerçekleşen davranış
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Etki
+      options:
+        - Düşük
+        - Orta
+        - Yüksek
+        - Kritik
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Kanıt / ortam bilgisi
+      description: Ekran görüntüsü, hata mesajı, tarayıcı/PHP sürümü gibi güvenli bilgiler ekleyin.
+    validations:
+      required: false

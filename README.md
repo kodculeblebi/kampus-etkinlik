@@ -1,85 +1,119 @@
-# kampus-etkinlik
-Üniversite Etkinlik Yönetim Sistemi – YBS 471 dönem projesi. Scrum metodolojisi ile proje yönetimi ve dokümantasyon çalışması.
 # Kampüs Etkinlik – Üniversite Etkinlik Yönetim Sistemi
 
-## Proje Hakkında
+Kampüs Etkinlik, Düzce Üniversitesi kampüsündeki etkinliklerin duyurulması, yönetilmesi, onaylanması ve katılımcı kayıtlarının takip edilmesi amacıyla hazırlanan YBS 471 dönem projesidir. Proje çalışması dört Sprint boyunca Scrum yaklaşımıyla yürütülmüştür.
 
-Kampüs Etkinlik, üniversite bünyesinde gerçekleştirilen etkinliklerin tek bir platform üzerinden duyurulmasını, yönetilmesini, onaylanmasını ve katılımcı kayıtlarının takip edilmesini amaçlayan bir üniversite etkinlik yönetim sistemi projesidir.
+> **Prototip durumu:** Bu depo, projenin dönem sonu prototipini ve proje yönetimi belgelerini içerir. Kaynak kodun tüm hedeflenen işlevleri uçtan uca karşıladığı varsayılmamalıdır. Özellikle PHP kayıt/giriş kodu ile SQL şemasının alan adları eşleşmesi ve PHP sözdizimi kontrolleri tamamlanmadan uygulama çalışır/üretime hazır kabul edilmemelidir. Ayrıntılar için [`setup-and-known-limitations.md`](docs/project-management/setup-and-known-limitations.md) dosyasına bakın.
 
-Proje kapsamında öğrencilerin etkinlikleri keşfetmesi, etkinliklere kayıt olması, QR kod ile katılımının doğrulanması ve katılım belgelerine erişmesi hedeflenmektedir.
+## Proje bilgileri
 
-## Proje Bilgileri
+| Alan | Bilgi |
+|---|---|
+| Proje | Kampüs Etkinlik – Üniversite Etkinlik Yönetim Sistemi |
+| Ders | YBS 471 – Yazılım Yönetimi |
+| Takım | 404 NOT FOUND ERROR |
+| Yöntem | Scrum |
+| Proje takip aracı | Jira (Proje anahtarı: `KET`) |
+| Kod deposu | GitHub |
+| Sprint sayısı | 4 |
 
-- **Proje:** Üniversite Etkinlik Yönetim Sistemi
-- **Proje adı:** Kampüs Etkinlik
-- **Ders:** YBS 471
-- **Yöntem:** Scrum
-- **Proje Yönetim Aracı:** Jira
-- **Kod Deposu:** GitHub
-- **Sprint Sayısı:** 4
-- **Takım:** 404 NOT FOUND ERROR
+## Amaç ve kapsam
 
-## Proje Hedefleri
+Sistem için hedeflenen temel süreçler şunlardır:
 
-- Etkinlik oluşturma ve onay süreçlerini yönetmek.
-- Öğrencilerin etkinlikleri listelemesini ve keşfetmesini sağlamak.
-- Etkinlik kayıt ve iptal işlemlerini takip etmek.
-- Kontenjan yönetimini sağlamak.
-- QR kod ile katılım doğrulaması yapmak.
-- Katılım raporları ve sertifikaları oluşturmak.
+- Etkinlik oluşturma ve başvuru/onay süreçlerinin yönetilmesi.
+- Öğrencilerin onaylı etkinlikleri listeleyip filtreleyebilmesi.
+- Etkinlik kayıt ve iptal işlemlerinin yürütülmesi ve kontenjanın takip edilmesi.
+- QR kod ile katılım doğrulaması.
+- Katılım raporu ve PDF katılım belgesi oluşturulması.
 
-## Ekip Üyeleri ve Görevleri
+Bu maddeler proje hedeflerini açıklar; her birinin mevcut kodda tamamlandığı anlamına gelmez. Gerçekleşme durumu Jira kayıtları ve uygulama testleriyle doğrulanmalıdır.
 
-| Ekip Üyesi | Sprint 1–2 | Sprint 3–4 | Ek Sorumluluk |
+## Ekip ve rol dağılımı
+
+| Ekip üyesi | Sprint 1–2 | Sprint 3–4 | Ek sorumluluk |
 |---|---|---|---|
 | Adem | Geliştirici | Product Owner | GitHub ve proje koordinasyonu |
 | Dilşah | Product Owner | Geliştirici | Backlog ve kabul kriterleri |
 | Hasan Nail | Scrum Master | Geliştirici | Jira ve toplantı kayıtları |
-| Büşra | Geliştirici | Scrum Master | Test, QA ve risk kayıtları |
+| Büşra | Geliştirici | Scrum Master | Test/QA ve risk kayıtları |
 
-## Sprint Planı
+## Sprint takvimi
 
-| Sprint | Tarih | Sprint Hedefi |
+| Sprint | Tarih | Ana hedef |
 |---|---|---|
-| Sprint 1 | 18.11.2026 – 24.11.2026 | Kullanıcı girişi, roller ve etkinlik oluşturma |
-| Sprint 2 | 25.11.2026 – 01.12.2026 | Onay akışı, etkinlik listeleme ve kayıt |
-| Sprint 3 | 02.12.2026 – 08.12.2026 | QR bilet, yoklama ve etkinlik düzenleme |
-| Sprint 4 | 09.12.2026 – 15.12.2026 | Raporlama, sertifika ve filtreleme |
+| Sprint 1 | 18.11.2026–24.11.2026 | Kullanıcı girişi, roller ve etkinlik oluşturma gereksinimleri |
+| Sprint 2 | 25.11.2026–01.12.2026 | Etkinlik onay/ret, listeleme ve kayıt/iptal süreçleri |
+| Sprint 3 | 02.12.2026–08.12.2026 | QR bilet, yoklama ve etkinlik düzenleme |
+| Sprint 4 | 09.12.2026–15.12.2026 | Raporlama, sertifika ve filtreleme |
 
-## Kullanılan Araçlar
+Sprint sonuçları, tamamlanan Story Point değerleri ve test sonuçları için ilgili Sprint belgeleri ve Jira kayıtları esas alınmalıdır.
 
-- Jira – Proje ve Sprint yönetimi
-- GitHub – Sürüm ve görev takibi
-- Markdown – Proje dokümantasyonu
-
-## Depo Yapısı
+## Depo yapısı
 
 ```text
 kampus-etkinlik/
-│
 ├── README.md
+├── sprint-1/
+│   ├── planning.md
+│   ├── standup-log.md
+│   ├── review.md
+│   └── retrospective.md
+├── sprint-2/
+│   ├── planning.md
+│   ├── standup-log.md
+│   ├── review.md
+│   └── retrospective.md
+├── sprint-3/
+│   ├── planning.md
+│   ├── standup-log.md
+│   ├── review.md
+│   └── retrospective.md
+├── sprint-4/
+│   ├── planning.md
+│   ├── standup-log.md
+│   ├── review.md
+│   └── retrospective.md
 ├── docs/
-│   ├── sprint-1/
-│   ├── sprint-2/
-│   ├── sprint-3/
-│   ├── sprint-4/
-│   ├── risk-register.md
-│   └── final-rapor/
-│
-├── design/
+│   ├── ai-usage.md
+│   └── project-management/
 └── src/
+    ├── index.html
+    ├── app.js
+    ├── style.css
+    ├── giris.html
+    ├── giris.php
+    ├── kayit.html
+    ├── kayit.php
+    ├── panel.php
+    ├── cikis.php
+    ├── config.php
+    └── veritabani.sql
 ```
 
-## Çalışma Süreci
+## Kullanılan teknolojiler
 
-Proje, Scrum metodolojisine uygun olarak dört Sprint üzerinden planlanmıştır. Her Sprint için hedefler belirlenmiş, görevler Jira üzerinden takip edilmiş ve ekip sorumlulukları tanımlanmıştır.
+- HTML, CSS ve JavaScript
+- PHP
+- MySQL
+- PDO ile veritabanı erişimi
+- Jira ve GitHub
+- Markdown ile proje dokümantasyonu
 
-## Jira Proje Bağlantısı
+## Yerel kurulum
 
-Jira: 
+Kurulum öncesinde PHP ve MySQL gereksinimlerini, veritabanı şeması ile PHP sorgularının uyumunu kontrol edin. Adım adım yönerge ve bilinen teknik sınırlamalar [`docs/project-management/setup-and-known-limitations.md`](docs/project-management/setup-and-known-limitations.md) dosyasındadır.
 
-## Akademik Not
+## Proje dokümantasyonu
 
-Bu çalışma YBS 471 dersi kapsamında yürütülen dönem projesidir. Proje planı ve dokümantasyonu ekip tarafından değerlendirilmiş ve güncellenmiştir.
-- Kayıt kontenjanı 0 olunca buton kapanır (US-11 / BUG-01).
-- Geçmiş tarihli etkinlik oluşturulamaz ve red durumunda bildirim gönderilir (US-04, US-06, BUG-02, BUG-04)
+- Sprint 1–4 belgeleri ilgili `sprint-*` klasörlerinde bulunur.
+- Proje yönetimi belgeleri [`docs/project-management/`](docs/project-management/README.md) altında toplanır.
+- AI kullanım açıklaması [`docs/ai-usage.md`](docs/ai-usage.md) dosyasındadır.
+
+## Jira
+
+- Proje anahtarı: `KET`
+- Jira çalışma alanı bağlantısı bu README sürümünde yer almamaktadır. Ekip, kurumun kullandığı gerçek Jira URL'sini doğruladıktan sonra bağlantıyı eklemelidir.
+
+## Akademik kullanım notu
+
+Bu depo YBS 471 dersi kapsamında yürütülen öğrenci projesine aittir. Sprint belgelerindeki örnek/taslak ifadeler gerçek toplantı kayıtlarıyla; tamamlanma ve metrik alanları Jira/GitHub kanıtlarıyla doğrulanmadan gerçekleşmiş sonuç olarak sunulmamalıdır.
