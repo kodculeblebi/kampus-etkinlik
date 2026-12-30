@@ -1,6 +1,6 @@
 # Git Branch ve Pull Request Stratejisi
 
-Bu belge, ekip çalışmasında önerilen branch düzenini ve PR akışını tanımlar. Bundle incelemesinde `main` ve `kodculeblebi-patch-1` geçmişi görülmüştür; `develop`, `feature/*` ve `hotfix/*` yapısının bu snapshot'ta henüz bulunmadığı tespit edilmiştir. Aşağıdaki yapı, bundan sonraki çalışma için öneridir.
+Bu belge, ekip çalışmasında kullanılan dal düzenini ve PR akışını tanımlar. `develop` ve `feature/*` dalları 30.12.2026'da kullanılmaya başlandı. `hotfix/*` henüz kullanılmadı. Daha önceki PR'lar üyelerin kendi kopyalarından doğrudan `main` dalına geldi.
 
 ## Branch yapısı
 

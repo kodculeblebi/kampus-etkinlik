@@ -28,9 +28,7 @@ Get-ChildItem .\src\*.php | ForEach-Object { php -l $_.FullName }
 
 PHP dosyalarında `declare(strict_types=1);` bildiriminin PHP açılış etiketinden sonraki ilk ifade olması gerekir.
 
-**Mevcut durum:** Ana dalın incelenen sürümünde PHP dosyalarının başındaki boş satırlardan kaynaklanan sözdizimi kontrolü sorunları tespit edilmiştir. Bu sorunları gidermeye yönelik değişiklikler Büşra tarafından PR #4 kapsamında sunulmuştur.
-
-PR #4 henüz ana dala birleştirilmediğinden, düzeltmelerin ana dalda yer aldığı kabul edilmemelidir. Birleştirme sonrasında PHP lint kontrolü yeniden çalıştırılmalı ve sonuçlar doğrulanmalıdır.
+**Mevcut durum:** PHP dosyalarının başındaki boş satırlar söz dizimi hatası veriyordu. Düzeltme PR #4 ile 30.12.2026'da ana dala alındı. GitHub Actions her değişiklikte PHP ve JavaScript söz dizimini kontrol ediyor.
 
 ## 3. Veritabanı Şeması ve PHP Sorguları
 
@@ -42,17 +40,7 @@ MySQL istemcisi PATH üzerinde ise veritabanını oluşturmak için aşağıdaki
 mysql -u root -p < src/veritabani.sql
 ```
 
-**Mevcut durum:** Ana dalın incelenen sürümünde `users` tablosunun sütunları ile PHP kayıt ve giriş sorguları arasında uyumsuzluk tespit edilmiştir.
-
-SQL dosyasında `name`, `surname` ve `password` alanları tanımlanırken PHP tarafındaki sorgularda `full_name` ve `password_hash` alanları kullanılmaktadır.
-
-Bu uyumsuzluğu gidermek ve SQL şemasını PHP koduyla eşleştirmek amacıyla değişiklikler PR #4 kapsamında sunulmuştur.
-
-PR #4 henüz ana dala birleştirilmemiştir. Bu nedenle:
-
-- Düzeltmeler ana dalda tamamlanmış kabul edilmemelidir.
-- Kayıt ve giriş işlemlerinin gerçek MySQL veritabanıyla uçtan uca çalıştığı henüz doğrulanmamıştır.
-- Parolaların hash'lenerek saklanması yaklaşımı korunmalıdır.
+**Mevcut durum:** `users` tablosunun sütunları PHP koduyla uyuşmuyordu. PR #4 ile tablo `full_name` ve `password_hash` sütunlarına göre düzeltildi. Kayıt, giriş, panel ve çıkış 30.12.2026'da yapay zekâ yardımıyla yerel bir MariaDB veritabanında denendi ve çalıştı. Parolalar karma (hash) olarak saklanıyor.
 
 ## 4. Veritabanı Bağlantı Yapılandırması
 
@@ -77,10 +65,6 @@ PHP'nin yerleşik geliştirme sunucusu, proje kök dizininden aşağıdaki komut
 php -S localhost:8000 -t src
 ```
 
-Bu komut tek başına uygulamanın tamamen çalışır olduğunu göstermez.
-
-Öncelikle PHP sözdizimi kontrolü ve SQL/PHP alan adı uyumluluğu doğrulanmalı; ardından kayıt, giriş, oturum yönetimi ve çıkış işlemleri test edilmelidir.
-
 ## 6. Mevcut Prototipin Bilinen Kapsamı
 
 Mevcut depo incelemesine göre uygulamanın bazı işlevleri prototip veya demo düzeyindedir:
@@ -96,14 +80,14 @@ Bu özelliklerin geliştirme veya test durumları doğrulanmadan tamamlanmış o
 
 Aşağıdaki kontroller ilgili kod değişiklikleri ana dala alındıktan sonra gerçek yerel ortamda yürütülmeli ve sonuçları kaydedilmelidir.
 
-- [ ] Tüm PHP dosyaları `php -l` kontrolünden geçiyor.
-- [ ] Veritabanı şeması ile PHP sorgularının kullandığı alan adları eşleşiyor.
-- [ ] Veritabanı bağlantısı geçerli yapılandırma ile kuruluyor.
-- [ ] Geçerli kullanıcı kaydı oluşturulabiliyor.
-- [ ] Aynı e-posta ile ikinci kayıt engelleniyor.
-- [ ] Parolalar güvenli biçimde hash'lenerek saklanıyor.
-- [ ] Geçersiz parola ile giriş reddediliyor.
-- [ ] Oturum açma, panel erişimi ve çıkış akışı beklenen şekilde çalışıyor.
+- [x] Tüm PHP dosyaları `php -l` kontrolünden geçiyor.
+- [x] Veritabanı şeması ile PHP sorgularının kullandığı alan adları eşleşiyor.
+- [x] Veritabanı bağlantısı geçerli yapılandırma ile kuruluyor.
+- [x] Geçerli kullanıcı kaydı oluşturulabiliyor.
+- [x] Aynı e-posta ile ikinci kayıt engelleniyor.
+- [x] Parolalar güvenli biçimde hash'lenerek saklanıyor.
+- [x] Geçersiz parola ile giriş reddediliyor.
+- [x] Oturum açma, panel erişimi ve çıkış akışı beklenen şekilde çalışıyor.
 - [ ] Yetkisiz kullanıcıların korumalı sayfalara erişimi engelleniyor.
 - [ ] Etkinlik listesi veritabanından getiriliyorsa bu akış doğrulanıyor.
 - [ ] Kontenjan dolduğunda yeni kayıt engelleniyor.

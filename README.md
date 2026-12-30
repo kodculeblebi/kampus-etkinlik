@@ -2,7 +2,7 @@
 
 Kampüs Etkinlik, Düzce Üniversitesi kampüsündeki etkinliklerin duyurulması, yönetilmesi, onaylanması ve katılımcı kayıtlarının takip edilmesi amacıyla hazırlanan YBS 471 dönem projesidir. Proje çalışması dört Sprint boyunca Scrum yaklaşımıyla yürütülmüştür.
 
-> **Prototip durumu:** Bu depo, projenin dönem sonu prototipini ve proje yönetimi belgelerini içerir. Kaynak kodun tüm hedeflenen işlevleri uçtan uca karşıladığı varsayılmamalıdır. Özellikle PHP kayıt/giriş kodu ile SQL şemasının alan adları eşleşmesi ve PHP sözdizimi kontrolleri tamamlanmadan uygulama çalışır/üretime hazır kabul edilmemelidir. Ayrıntılar için [`setup-and-known-limitations.md`](docs/project-management/setup-and-known-limitations.md) dosyasına bakın.
+> **Prototip durumu:** Üye kaydı, giriş, kullanıcı paneli ve çıkış gerçek veritabanıyla çalışıyor. Ana sayfadaki etkinlikler örnek veri, "Kayıt Ol" butonu demo mesajı gösteriyor. Onay, QR yoklama, rapor ve PDF belge kodlanmadı. Ayrıntılar için [`setup-and-known-limitations.md`](docs/project-management/setup-and-known-limitations.md) dosyasına bakın.
 
 ## Proje bilgileri
 
@@ -73,8 +73,19 @@ kampus-etkinlik/
 │   ├── standup-log.md
 │   ├── review.md
 │   └── retrospective.md
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/ci.yml
+├── design/
+│   ├── mobil-takvim-ekrani.png
+│   └── qr-yoklama-ekrani.png
 ├── docs/
 │   ├── ai-usage.md
+│   ├── risk-register.md
+│   ├── kriz-yonetimi.md
+│   ├── test-senaryolari.md
+│   ├── cocomo.md, dora-metrikleri.md, paydas-analizi.md ve diğerleri
 │   └── project-management/
 └── src/
     ├── index.html
@@ -112,7 +123,7 @@ Kurulum öncesinde PHP ve MySQL gereksinimlerini, veritabanı şeması ile PHP s
 ## Jira
 
 - Proje anahtarı: `KET`
-- Jira çalışma alanı bağlantısı bu README sürümünde yer almamaktadır. Ekip, kurumun kullandığı gerçek Jira URL'sini doğruladıktan sonra bağlantıyı eklemelidir.
+- Jira çalışma alanı: https://ademdemiroz19.atlassian.net
 
 ## Akademik kullanım notu
 

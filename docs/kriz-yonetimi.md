@@ -12,7 +12,7 @@
 
 **Durum:** Müşteri, teslime üç hafta kala sosyal medya entegrasyonu istiyor.
 
-**Risk:** Kapsam değişikliği. Olasılık 4, etki 5, skor 20.
+**Risk:** Kapsam değişikliği. Olasılık 4, etki 5, skor 20. Risk listesindeki genel kapsam riski (R2) 9 puan, bu senaryoda teslim yakın olduğu için skor daha yüksek.
 
 **Cevabımız:**
 
@@ -28,6 +28,6 @@
 
 **Ne yaptık:** Hatayı Jira'ya KET-37 olarak kaydettik, düzeltmeyi PR #4 ile gönderdik.
 
-**Kalan iş:** Kayıt ve giriş gerçek veritabanıyla henüz denenmedi.
+**Sonuç:** Düzeltme ana dala alındı. Kayıt ve giriş 30.12.2026'da gerçek veritabanıyla denendi ve çalıştı.
 
 **Çıkardığımız ders:** Kod her PR'da otomatik kontrol edilmeli.
