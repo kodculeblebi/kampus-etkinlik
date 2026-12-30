@@ -39,4 +39,6 @@ Beklenen: İlkinde yoklama alınır. İkincisinde "Bu QR daha önce okutuldu" uy
 
 TS-02, 30 Aralık'ta yapay zekâ yardımıyla yerel bir veritabanında çalıştırıldı ve geçti. İlk kayıt tabloya yazıldı, şifre karma olarak saklandı, aynı e-postayla ikinci kayıt reddedildi.
 
-TS-01 ve TS-03 çalıştırılmadı, çünkü etkinlik kaydının sunucu tarafı ve QR ekranı kodlanmadı. TS-03 için ekran tasarımı var.
+TS-01'in buton kısmı tarayıcıda denendi: kontenjan 0 olunca buton "Kontenjan Dolu" yazıyor ve basılmıyor. Sunucu tarafı kodlanmadığı için üçüncü adım denenmedi.
+
+TS-03 çalıştırılmadı, çünkü QR ekranı kodlanmadı. Bunun için ekran tasarımı var.

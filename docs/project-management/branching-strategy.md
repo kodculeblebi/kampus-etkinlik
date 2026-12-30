@@ -1,6 +1,6 @@
 # Git Branch ve Pull Request Stratejisi
 
-Bu belge, ekip çalışmasında kullanılan dal düzenini ve PR akışını tanımlar. `develop` ve `feature/*` dalları 30.12.2026'da kullanılmaya başlandı. `hotfix/*` henüz kullanılmadı. Daha önceki PR'lar üyelerin kendi kopyalarından doğrudan `main` dalına geldi.
+Bu belge, ekip çalışmasında kullanılan dal düzenini ve PR akışını tanımlar. `develop` ve `feature/*` dalları 30.12.2026'da kullanılmaya başlandı. `hotfix/KET-31-kontenjan` dalında BUG-01 düzeltildi ve PR #18 ile `main` dalına alındı. Daha önceki PR'lar üyelerin kendi kopyalarından doğrudan `main` dalına geldi.
 
 ## Branch yapısı
 
